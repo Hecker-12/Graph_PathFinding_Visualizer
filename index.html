@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathfinding Visualizer</title>
+    <meta name="description" content="Interactive sandbox to visualize Graph Traversal Algorithms like Dijkstra, A*, BFS, and DFS.">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="control-panel">
+        <div class="logo">
+            <h1>Pathfinder <span>Sandbox</span></h1>
+        </div>
+        <div class="controls">
+            <div class="control-group">
+                <label for="algorithm-select">Algorithm</label>
+                <select id="algorithm-select">
+                    <option value="dijkstra">Dijkstra's Algorithm</option>
+                    <option value="astar">A* Search</option>
+                    <option value="bfs">Breadth-First Search</option>
+                    <option value="dfs">Depth-First Search</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="speed-range">Speed</label>
+                <input type="range" id="speed-range" min="1" max="100" value="50">
+            </div>
+            <button id="btn-visualize" class="btn-primary">Visualize</button>
+            <button id="btn-clear-path" class="btn-secondary">Clear Path</button>
+            <button id="btn-clear-board" class="btn-secondary">Clear Board</button>
+            <button id="btn-random-walls" class="btn-secondary">Random Walls</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="legend">
+            <div class="legend-item"><div class="node-demo node-start-demo"></div>Start Node</div>
+            <div class="legend-item"><div class="node-demo node-target-demo"></div>Target Node</div>
+            <div class="legend-item"><div class="node-demo node-unvisited-demo"></div>Unvisited</div>
+            <div class="legend-item"><div class="node-demo node-visited-demo"></div>Visited Node</div>
+            <div class="legend-item"><div class="node-demo node-path-demo"></div>Shortest Path</div>
+            <div class="legend-item"><div class="node-demo node-wall-demo"></div>Wall</div>
+        </div>
+        <div class="grid-container" id="grid-container">
+            <!-- Grid will be generated here by JavaScript -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

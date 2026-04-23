@@ -1,0 +1,271 @@
+:root {
+    --bg-color: #0d1117;
+    --panel-bg: #161b22;
+    --text-color: #c9d1d9;
+    --border-color: #30363d;
+    --primary-color: #58a6ff;
+    --primary-hover: #3182ce;
+    --secondary-bg: #21262d;
+    --secondary-hover: #30363d;
+
+    /* Node colors */
+    --node-unvisited: #21262d;
+    --node-border: #30363d;
+    --node-wall: #484f58;
+    --node-visited-start: rgba(0, 190, 218, 0.75);
+    --node-visited-mid: rgba(17, 104, 217, 0.75);
+    --node-visited-end: rgba(0, 190, 218, 0.75);
+    --node-path: #f1e05a;
+    --node-start: #3fb950;
+    --node-target: #f85149;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden; /* Prevent scrolling if grid fills screen */
+}
+
+/* --- Control Panel --- */
+.control-panel {
+    background-color: var(--panel-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+    color: var(--text-color);
+}
+
+.control-group label {
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+select, input[type="range"] {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+select:focus {
+    border-color: var(--primary-color);
+}
+
+button {
+    font-family: inherit;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--secondary-hover);
+}
+
+/* --- Legend --- */
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem;
+    background-color: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.node-demo {
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    border: 1px solid var(--node-border);
+}
+
+.node-start-demo { background-color: var(--node-start); }
+.node-target-demo { background-color: var(--node-target); }
+.node-unvisited-demo { background-color: var(--node-unvisited); }
+.node-visited-demo { background-color: var(--node-visited-start); }
+.node-path-demo { background-color: var(--node-path); }
+.node-wall-demo { background-color: var(--node-wall); }
+
+/* --- Main Content & Grid --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.grid-container {
+    flex: 1;
+    display: grid;
+    /* Grid-template-rows and columns will be set via JS */
+    gap: 1px; /* The border between nodes */
+    background-color: var(--node-border); /* Acts as grid lines */
+    padding: 1px; /* border around the whole grid */
+    margin: 1rem auto;
+    width: max-content;
+    height: max-content;
+    /* Disable drag-select text/images to allow our mouse events to work cleanly */
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.node {
+    background-color: var(--node-unvisited);
+    width: 25px;
+    height: 25px;
+    /* transition: background-color 0.1s; */ /* Don't use transition if using keyframes, they conflict */
+}
+
+.node-start {
+    background-color: var(--node-start);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>');
+    background-size: 70%;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: grab;
+}
+
+.node-target {
+    background-color: var(--node-target);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="8"/></svg>');
+    background-size: 70%;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: grab;
+}
+
+.node-start:active, .node-target:active {
+    cursor: grabbing;
+}
+
+.node-wall {
+    background-color: var(--node-wall);
+    border: none;
+    animation: wallAnimation 0.3s ease-out forwards;
+}
+
+@keyframes wallAnimation {
+    0% {
+        transform: scale(0.3);
+        border-radius: 100%;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.node-visited {
+    animation: visitedAnimation 1.5s ease-out forwards;
+}
+
+@keyframes visitedAnimation {
+    0% {
+        transform: scale(0.3);
+        background-color: rgba(0, 0, 66, 0.75);
+        border-radius: 100%;
+    }
+    50% {
+        background-color: var(--node-visited-mid);
+    }
+    75% {
+        transform: scale(1.2);
+        background-color: var(--node-visited-start);
+    }
+    100% {
+        transform: scale(1);
+        background-color: var(--node-visited-end);
+    }
+}
+
+.node-path {
+    animation: shortestPathAnimation 1.5s ease-out forwards;
+}
+
+@keyframes shortestPathAnimation {
+    0% {
+        transform: scale(0.6);
+        background-color: var(--node-path);
+    }
+    50% {
+        transform: scale(1.2);
+        background-color: var(--node-path);
+    }
+    100% {
+        transform: scale(1);
+        background-color: var(--node-path);
+    }
+}
